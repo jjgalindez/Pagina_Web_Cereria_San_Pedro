@@ -1,6 +1,5 @@
 
 import React from 'react'
-import { IoCartOutline } from "react-icons/io5";
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -8,6 +7,7 @@ import MobileMenu from './MobileMenu';
 import { NAVIGATION } from '@/lib/config';
 import { UserRound } from 'lucide-react';
 import ThemeToggle from '../theme/ThemeToggle';
+import CartButton from '../cart/CartButton';
 
 const Header = () => {
     return (
@@ -41,9 +41,7 @@ const Header = () => {
                 </nav>
 
                 <div className='flex items-center gap-1'>
-                    <button className='relative hover:text-brand'>
-                        <IoCartOutline size={24} />
-                    </button>
+                    <CartButton/>
                     <Link
                         href="/login"
                         className="nav-link hidden sm:inline-flex"

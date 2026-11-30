@@ -5,6 +5,8 @@ import Footer from "@/components/layout/Footer";
 import { SITE, getSiteUrl } from "@/lib/config";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { CartProvider } from "@/lib/cart/cart-context";
+import CartDrawer from "@/components/cart/CartDrawer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -62,11 +64,14 @@ export default function RootLayout({
     >
       <body className="flex min-h-dvh flex-col">
         <ThemeProvider>
-        <Header />
-        <main id="main-content" tabIndex={-1} className="flex-1">
-          {children}
-        </main>
-        <Footer />
+          <CartProvider>
+            <Header />
+            <main id="main-content" tabIndex={-1} className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <CartDrawer />
+          </CartProvider>
         </ThemeProvider>
       </body>
     </html>
