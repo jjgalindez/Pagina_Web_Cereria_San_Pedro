@@ -1,8 +1,7 @@
-
-import AppText from '@/components/ui/AppText';
-import React from 'react'
+import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 
 const Catalog = async () => {
@@ -12,37 +11,95 @@ const Catalog = async () => {
     .from('productos')
     .select('*')
     .order('id', { ascending: true });
+
   if (error) {
     console.error('Error fetching products:', error);
-  } 
+  }
 
   return (
-    <section className='bg-surface-base'>
-      <div className='flex justify-center items-center py-16 '>
-        <AppText variant='h2' className=''>Nuestro Catálogo</AppText>
-      </div>
-      <div className='w-full px-6'>
+    <section
+      aria-labelledby="catalog-title"
+      className="bg-surface-base"
+      style={{ paddingBlock: 'clamp(4rem, 8vw, 8rem)' }}
+    >
+      <div className="container-shell">
 
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5'>
+        {/* Encabezado */}
+        <div className="max-w-2xl mb-10 md:mb-14">
+          <p className="flex items-center gap-2.5 mb-4 text-brand text-xs font-semibold tracking-[0.14em] uppercase">
+            <span
+              className="size-1.5 shrink-0 rounded-full bg-current"
+              aria-hidden="true"
+            />
+            Nuestros productos
+          </p>
+          <h2
+            id="catalog-title"
+            className="font-title text-[clamp(2.25rem,4.5vw,3.75rem)] font-medium leading-[1.1] tracking-tight text-balance"
+          >
+            Encuentra la vela{' '}
+            <span className="italic text-brand">perfecta.</span>
+          </h2>
+          <p className="max-w-[50ch] mt-4 text-secondary text-[clamp(1rem,1.2vw,1.125rem)] leading-relaxed text-pretty">
+            Explora nuestra colección de velas artesanales elaboradas en Popayán
+            para el hogar, la fe y tus celebraciones.
+          </p>
+        </div>
+
+        {/* Grid de productos */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {data?.map((product) => (
-            <div key={product.id} className='h-full flex flex-col shadow-md rounded-xl hover:-translate-1 transition'>
-              <div className='bg-surface-overlay '>
-                <Image src={product.imagen_url} alt={product.nombre} width={400} height={400} className='w-full aspect-square object-cover rounded-t-xl' />
+            <Link
+              key={product.id}
+              href={`/product/${product.id}`}
+              className="group h-full flex flex-col overflow-hidden rounded-2xl border border-default bg-surface-raised transition-all duration-300 ease-gentle hover:-translate-y-1 hover:shadow-float hover:border-flame-500"
+            >
+              {/* Imagen */}
+              <div className="bg-surface-overlay">
+                <Image
+                  src={product.imagen_url}
+                  alt={product.nombre}
+                  width={400}
+                  height={400}
+                  className="w-full aspect-square object-cover transition-transform duration-500 ease-gentle group-hover:scale-[1.03]"
+                />
               </div>
-              <div className='flex flex-1 flex-col justify-between rounded-b-xl p-4 bg-surface-raised'>
-                <AppText variant='h3' className=''>{product.nombre}</AppText>
-                <p className='text-secondary'>Referencia: {product.descripcion}</p>
-                <p className='text-primary'>Presentación: {product.presentacion}</p>
-                <p className='text-primary'>Unidad de paquete: {product.unidad_paquete}</p>
-                {/* <p className='text-gray-800 font-semibold'>Precio: ${product.precio.toFixed(0)}</p> */}
-                <Link href={`/product/${product.id}`} className='w-full mt-4 px-4 py-2 bg-cta-bg text-cta-text text-center rounded-4xl hover:bg-cta-hover transition-colors'>Ver Detalles</Link>
+
+              {/* Contenido */}
+              <div className="flex flex-1 flex-col justify-between gap-3 p-5">
+                <div className="space-y-1.5">
+                  <h3 className="font-title text-lg font-semibold leading-snug text-primary">
+                    {product.nombre}
+                  </h3>
+                  <p className="text-secondary text-sm leading-relaxed">
+                    {product.descripcion}
+                  </p>
+                </div>
+
+                <div className="space-y-1 text-sm">
+                  <p className="text-primary">
+                    <span className="text-secondary">Presentación:</span>{' '}
+                    {product.presentacion}
+                  </p>
+                  <p className="text-primary">
+                    <span className="text-secondary">Unidad de paquete:</span>{' '}
+                    {product.unidad_paquete}
+                  </p>
+                </div>
+
+                {/* CTA */}
+                <span className="mt-2 inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-cta-bg text-cta-text text-sm font-semibold transition-colors group-hover:bg-cta-hover">
+                  Ver Detalles
+                  <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
+                </span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
+
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Catalog
+export default Catalog;
