@@ -6,15 +6,15 @@ import Image from "next/image";
 
 const COLLECTIONS = [
     {
-        id: "religiosas",
-        title: "Velas Religiosas",
+        id: "Veladoras",
+        title: "Veladoras",
         description: "Cirios, veladoras y velas de fe para iglesias, procesiones y altares.",
         accent: "Para la devoción",
         imageHint: "/assets/Religiosas.png",
     },
     {
-        id: "decorativas",
-        title: "Velas Decorativas",
+        id: "Velones",
+        title: "Velones",
         description: "Diseños únicos que transforman tu hogar en un refugio de calidez.",
         accent: "Para el hogar",
         imageHint: "/assets/Decorativas.png",
@@ -55,7 +55,7 @@ export default function CollectionSection() {
                             delay={index * 0.15}
                         >
                             <Link
-                                href="/catalog"
+                                href={`/catalog?categoria=${encodeURIComponent(collection.id.toLowerCase())}`}
                                 className={styles.card}
                                 aria-label={`Ver ${collection.title}`}
                             >
