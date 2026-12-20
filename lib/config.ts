@@ -8,7 +8,7 @@ export const SITE = {
     secondPhone: "+573113699929",
     phoneLabel: "314 798 2292",
     secondPhoneLabel: "311 369 9929",
-    whatsapp: "573147982292",
+    whatsapp: "573151041062",
 };
 
 export const NAVIGATION = [

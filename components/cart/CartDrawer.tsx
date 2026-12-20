@@ -30,20 +30,22 @@ export default function CartDrawer() {
 
   // Construir mensaje de WhatsApp con todos los productos
   const buildWhatsAppMessage = () => {
-    const header = `¡Hola! 👋 Me gustaría consultar sobre los siguientes productos de *${SITE.name}*:\n\n`;
+    const header = `¡Hola! Me gustaría consultar sobre los siguientes productos de *${SITE.name}*:\n\n`;
 
     const productLines = items
-      .map(
-        (item, index) =>
-          `${index + 1}. *${item.product.nombre}*\n` +
-          `   📦 Cantidad: ${item.quantity}\n` +
-          (item.product.presentacion
-            ? `   📏 Presentación: ${item.product.presentacion}\n`
-            : '')
-      )
-      .join('\n');
+      .map((item, index) => {
+        const meta = [item.product.presentacion, item.product.descripcion]
+          .filter(Boolean)
+          .join(' · ');
 
-    const footer = `\n---\n📋 Total de productos: ${totalItems}\n\n¿Podrían darme información sobre disponibilidad y precio? ¡Gracias!`;
+        return (
+          `*${index + 1}. ${item.product.nombre}* — *Cant: ${item.quantity}*` +
+          (meta ? `\n   _${meta}_` : '')
+        );
+      })
+      .join('\n\n');
+
+    const footer = `\n---\n Total de productos: ${totalItems}\n\n¿Podrían darme información sobre disponibilidad y precio? ¡Gracias!`;
 
     return encodeURIComponent(header + productLines + footer);
   };
