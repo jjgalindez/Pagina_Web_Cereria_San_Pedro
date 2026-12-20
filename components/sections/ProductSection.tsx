@@ -5,40 +5,43 @@ import AppText from "../ui/AppText";
 import { PropsProduct } from "@/interfaces/Products";
 import BackButton from "../ui/BackButton";
 import { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { getProductById } from "@/lib/products/queries";
 
-
-const getProduct = async (id: number) => {
-
-  const supabase = await createClient();
-
-  const { data, error } = await supabase
-    .from('productos')
-    .select('*')
-    .eq('id', id)
-    .single();
-
-  if (error) {
-    console.error('Error fetching product:', error);
-    return null;
-  }
-
-  return data;
-}
 
 
 export async function generateMetadata({ params }: PropsProduct): Promise<Metadata> {
   const { id } = await params;
-  const product = await getProduct(parseInt(id));
-  return {
-    title: `${product?.nombre} - Cerería San Pedro`,
-    description: `Detalles del producto ${product?.nombre} de Cerería San Pedro`,
+  const product = await getProductById(Number(id));
+  if (!product) {
+    return {
+      title: "Producto no encontrado",
+      description: "Este producto no está disponible en Cerería San Pedro.",
+    };
   }
+
+  return {
+    title: product.nombre,
+    description: product.descripcion || `Detalles del producto ${product.nombre} de Cerería San Pedro`,
+    openGraph: {
+      title: `${product.nombre} | Cerería San Pedro`,
+      description: product.presentacion
+        ? `${product.presentacion} — ${product.descripcion}`
+        : product.descripcion,
+      images: [
+        {
+          url: product.imagen_url,
+          width: 800,
+          height: 800,
+          alt: product.nombre,
+        },
+      ],
+    },
+  };
 }
 
 const ProductSection = async ({ params }: PropsProduct) => {
   const { id } = await params;
-  const product = await getProduct(parseInt(id));
+  const product = await getProductById(Number(id));
 
   console.log("Se cargo:", product?.nombre, "con id:", product?.id);
   return (

@@ -1,11 +1,12 @@
 
 import Catalog from '@/components/catalog/Catalog';
 
-const CatalogScreen = () => {
-
-  return (
-    <Catalog/>
-  )
+interface CatalogPageProps {
+  searchParams: Promise<{ categoria?: string }>;
 }
 
-export default CatalogScreen
+export default async function CatalogScreen({ searchParams }: CatalogPageProps) {
+  const { categoria } = await searchParams;
+
+  return <Catalog initialCategory={categoria} />;
+}

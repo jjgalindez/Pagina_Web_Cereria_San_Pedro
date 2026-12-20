@@ -7,7 +7,7 @@ import { getFeaturedProducts } from '@/lib/products/queries';
 
 const TRUST_PILLARS = [
     { icon: ShieldCheck, title: 'Combustión limpia', detail: 'Larga duración y seguridad' },
-    { icon: History, title: 'Tradición en Popayán', detail: 'Presentes en Semana Santa' },
+    { icon: History, title: 'Tradición en Popayán', detail: 'Presentes en los eventos más importantes' },
     { icon: Flame, title: 'Acabados artesanales', detail: 'Cuidados en cada detalle' },
     { icon: Truck, title: 'Envío nacional', detail: 'Empaque seguro a toda Colombia' },
 ] as const;
@@ -131,7 +131,7 @@ export default async function FeaturedEssenceSection() {
                 )}
 
                 {/* Pilares de confianza en barra horizontal */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-8 border-t border-default">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-8 mt-4  border-default">
                     {TRUST_PILLARS.map((item) => (
                         <div key={item.title} className="flex items-start gap-3">
                             <div className="size-10 shrink-0 rounded-full bg-brand text-surface-base flex items-center justify-center">
